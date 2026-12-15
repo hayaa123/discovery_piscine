@@ -3,6 +3,7 @@
 password = "Python is awesome"
 
 input_password = input()
+
 if(password == input_password):
     print("ACCESS GRANTED")
 else:
