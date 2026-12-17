@@ -6,5 +6,8 @@ argv = sys.argv
 def downcase_it(string:str):
     return string.lower()
 
-for arg in argv[1::]:
-    print(downcase_it(arg))
+if(len(argv) == 1):
+    print("none")
+else:
+    for arg in argv[1::]:
+        print(downcase_it(arg))
