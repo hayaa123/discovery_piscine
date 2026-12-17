@@ -4,8 +4,6 @@ import sys
 
 argv = sys.argv
 
-counter = {}
-
 if(len(argv) == 1):
     print("none")
 else:

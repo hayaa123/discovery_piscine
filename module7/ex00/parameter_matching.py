@@ -3,7 +3,6 @@
 import sys
 
 argv = sys.argv
-
 if(len(argv) != 2):
     print("none")
 else:
