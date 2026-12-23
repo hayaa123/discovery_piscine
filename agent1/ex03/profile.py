@@ -331,7 +331,7 @@ The card must show:
 - The candidate name and current or last role.
 - A skill summary in bullet points, 3 items maximum.
 - A one-sentence recruiter verdict.
-If the data is missing respond with "Incomplete Profile".
+If any required field is missing, keep the exact same card format and field order; fill the missing field with Not provided, do not guess or invent details.
 """
 
 SYSTEM_PROMPT_PROSE = """
@@ -340,7 +340,7 @@ The card must show:
 - The candidate name and current or last role.
 - A skill summary in bullet points, 3 items maximum.
 - A one-sentence recruiter verdict.
-If the data is missing respond with "Incomplete Profile".
+If any required field is missing, keep the exact same card format and field order; fill the missing field with Not provided, do not guess or invent details.
 Do not use labeled field names like PROFILE, Do not use bullet points, only return a plain prose instead. Same
 information.
 """

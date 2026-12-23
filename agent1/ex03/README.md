@@ -63,7 +63,7 @@ Result:
 SHORTLIST: Sophie brings three years of relevant customer support management experience, a Bachelor's degree in Business Administration, and essential skills in conflict resolution, CRM tools, and fluent English.
 ```
 **My recommendation to the hiring committee:**
-I would recument the hiring committe to use ATS format since it hase labeled fields that can be passed to a structural template, labeled fields with consistent
+I would recument the hiring committe to use ATS format since it has labeled fields that can be passed to a structural template, labeled fields with consistent
 names are much easier to extract programmatically than a bullet list or a prose sentence.
 
 ## First Card
@@ -71,3 +71,13 @@ what USER_PROMPT_TEMPLATE does differently from the USER_PROMPT?
 
 User prompt templates give a consistent way to instruct the model and include placeholders for candidate data, making it easy to process many candidates automatically. User prompts, on the other hand, can take any format and require you to manually insert or pass the candidate data for each individual candidate.
 
+## Format Robustness
+
+**Which candidate broke my format:**
+Candidate3, it have a missing data that was marked as incomplete.
+
+**How I handled the incomplete profile:**
+I have labeled anything missing as Not Provided to avoid any errors that may happen.
+
+**How I adapted for the prose version (plot twist):**
+I have added constrains to not add labels or bullet points.

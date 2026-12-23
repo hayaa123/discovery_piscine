@@ -64,5 +64,5 @@ SHORTLIST: Sophie brings three years of relevant customer support management exp
 ```
 
 **My recommendation to the hiring committee:**
-I would recument the hiring committe to use ATS format since it hase labeled fields that can be passed to a structural template, labeled fields with consistent
+I would recument the hiring committe to use ATS format since it has labeled fields that can be passed to a structural template, labeled fields with consistent
 names are much easier to extract programmatically than a bullet list or a prose sentence.
