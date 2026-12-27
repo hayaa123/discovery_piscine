@@ -32,7 +32,7 @@ The output followed my explicit priority instead of letting the AI decide, which
 
 ## Publish It
 
-**What surprised me about how the AI handled the language change (2 sentences):**
+**What surprised me about how the AI handled the language change:**
 The AI followed the structure and practical tone in Arabic while keeping all the core job details clear. I was surprised how naturally the voice carried over instead of sounding like a stiff word-for-word translation.
 
 **3 tips for consistent content across different inputs:**
