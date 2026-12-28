@@ -12,20 +12,17 @@ This script:
 Unlike the previous scripts, this one passes real external data
 to the AI automatically. You do not type context by hand.
 
-Your only task: fill in the two sections marked below.
-Do not modify anything else unless you know what you are doing.
-
 Usage:
     python3 outreach.py
 """
 
+import html
+import json
 import os
 import re
 import sys
-
-import json
-import urllib.request
 import urllib.error
+import urllib.request
 
 
 # ============================================================
@@ -35,7 +32,7 @@ import urllib.error
 GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "openai/gpt-oss-120b"
 TEMPERATURE    = 0.4   # Low enough for consistent tone, enough for natural writing
-MAX_TOKENS     = 700   # Headroom so reasoning tokens don't leave content empty
+MAX_TOKENS     = 850   # Headroom so reasoning tokens don't leave content empty
 
 SCRIPT_DIR              = os.path.dirname(os.path.abspath(__file__))
 HTML_OUTPUT_FILE        = os.path.join(SCRIPT_DIR, "index.html")
@@ -159,10 +156,6 @@ def call_ai(system_prompt: str, user_prompt: str) -> str:
     """
     Send a system prompt and a user prompt to the AI via Groq.
     Returns the response as a plain string.
-
-    Temperature is intentionally low here (0.4).
-    Sales emails need a consistent, professional tone.
-    Creativity is less important than reliability.
     """
     api_key = get_api_key()
 
@@ -273,32 +266,33 @@ def load_clients(filepath: str = CLIENTS_FILE) -> list:
 # Generate index.html
 # ============================================================
 
-def generate_html(emails: list, html_file: str = HTML_OUTPUT_FILE) -> None:
+def generate_html(email_entries: list, html_file: str = HTML_OUTPUT_FILE) -> None:
     """
     Generate index.html from the embedded template with injected emails.
-    The file is regenerated from scratch on each run.
+    Each item in email_entries is a tuple: (card_label, email_content).
     """
     html_emails = []
-    for i, email_content in enumerate(emails, start=1):
+    for card_label, email_content in email_entries:
         lines = email_content.split("\n")
         formatted_lines = "\n".join(
-            f"            <p>{line.strip()}</p>" if line.strip() else "            <br>"
+            f"            <p>{html.escape(line.strip())}</p>" if line.strip() else "            <br>"
             for line in lines
         )
+        safe_label = html.escape(card_label)
         html_emails.append(
             f'        <div class="email-card">\n'
-            f'            <div class="email-number">Client {i}</div>\n'
+            f'            <div class="email-number">{safe_label}</div>\n'
             f'{formatted_lines}\n'
             f'        </div>'
         )
 
     all_emails = "\n\n".join(html_emails)
-    html = HTML_TEMPLATE.replace(HTML_EMAILS_PLACEHOLDER, all_emails)
+    rendered_html = HTML_TEMPLATE.replace(HTML_EMAILS_PLACEHOLDER, all_emails)
 
     with open(html_file, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(rendered_html)
 
-    print(f"  {len(emails)} email(s) written to '{html_file}'.")
+    print(f"  {len(email_entries)} email card(s) written to '{html_file}'.")
     print(f"  Open '{html_file}' in your browser to see the results.")
     print()
 
@@ -306,20 +300,8 @@ def generate_html(emails: list, html_file: str = HTML_OUTPUT_FILE) -> None:
 # ============================================================
 # YOUR PROMPTS -- edit only this section
 # ============================================================
-#
-# SYSTEM_PROMPT         Your sales persona and the rules the AI must follow.
-#                       Include the "never invent data" constraint here.
-#
-# USER_PROMPT_TEMPLATE  The request template for each client.
-#                       {client_profile} is replaced automatically
-#                       with the actual profile text from clients.txt.
-#
-# Reminder: temperature is 0.4 — consistent and professional.
-#           You have 50 free API calls per day.
-#           3 clients = 3 API calls. Write your prompts carefully.
-# ============================================================
 
-SYSTEM_PROMPT = """
+ORIGINAL_SYSTEM_PROMPT = """
 You are a sales representative writing short, personalized outreach emails.
 
 Rules:
@@ -329,6 +311,20 @@ Rules:
 - Keep the email to 5 to 8 lines total (including greeting, body, call to action, and sign-off).
 - End with a clear call to action.
 - Do not use bracketed placeholders like [Name] or [Company].
+- Output only the email text.
+"""
+
+UPDATED_SYSTEM_PROMPT = """
+You are a sales representative writing short, personalized outreach emails.
+
+Rules:
+- Use only facts explicitly stated in the client profile; never invent names, companies, roles, or product features.
+- Acknowledge that profile details may have changed using natural conditional phrasing (e.g., "If you are still overseeing...", "Assuming your team still relies on...") — do NOT apologize or add a disclaimer.
+- Address the recipient by name.
+- Reference at least 2 specific details from the client profile.
+- Keep the email to 5 to 8 lines total with no blank lines.
+- End with a clear call to action.
+- Sign off strictly with: "Best regards, Sales Representative"
 - Output only the email text.
 """
 
@@ -350,9 +346,14 @@ if __name__ == "__main__":
     clients = load_clients()
     print(f"\n  Found {len(clients)} client profile(s) in '{CLIENTS_FILE}'.")
 
-    emails = []
-    for client_profile in clients:
+    email_entries = []
+    for index, client_profile in enumerate(clients, start=1):
         user_prompt = USER_PROMPT_TEMPLATE.format(client_profile=client_profile)
-        emails.append(call_ai(SYSTEM_PROMPT, user_prompt))
 
-    generate_html(emails)
+        original_email = call_ai(ORIGINAL_SYSTEM_PROMPT, user_prompt)
+        email_entries.append((f"Client {index} — Original", original_email))
+
+        updated_email = call_ai(UPDATED_SYSTEM_PROMPT, user_prompt)
+        email_entries.append((f"Client {index} — Updated (Data Uncertainty)", updated_email))
+
+    generate_html(email_entries)

@@ -81,3 +81,10 @@ Client profile:
 
 Write a short personalized outreach email for this client.
 ```
+
+## Three Clients No Excuses
+
+The hardest client to write for is a prospect whose profile data is outdated or stale (such as a contact who recently changed roles or has a pain point that no longer applies), because the "do not invent" constraint forbids guessing new facts while repeating outdated claims makes the outreach inaccurate. Keeping the email strictly grounded in what is explicitly verified in the profile—while avoiding unverified assumptions—is essential to prevent misleading or irrelevant pitches.
+
+System prompt addition used to handle outdated or uncertain data:
+- Acknowledge that profile details may have changed using natural conditional phrasing (e.g., "If you are still overseeing...", "Assuming your team still relies on...") — do NOT apologize or add a disclaimer.

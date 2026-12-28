@@ -14,3 +14,12 @@ Because I used a client with full data, the changes between the two results were
 
 ## First Email
 Without the client data, the email would fall back to a generic template filled with bracketed placeholders like [First Name] and [Company Name] alongside vague industry claims. It would completely miss specific pain points, current tools, and deadlines, making it feel impersonal and far less effective as a sales outreach message.
+
+## Three Clients No Excuses
+
+The AI handled the uncertainty by sticking strictly to the facts explicitly listed in the profile and avoiding unverified claims, placeholders, or guesses about outdated roles or pain points. Even with those guardrails, the email still felt natural because it framed the outreach around the verified details smoothly without sounding robotic or defensive.
+
+**3 tips for writing prompts that produce genuinely personalized content from data:**
+1. **Anchor the email in specific profile fields, not just the name:** Tell the model to tie the opening line and value proposition directly to the client's industry, role, and stated pain point so every email reads like it was written for that person instead of a swapped-name template.
+2. **Pair strict "do not invent" rules with how to handle gaps:** It is not enough to forbid hallucination—tell the model explicitly what to do when a field is missing or uncertain (omit it cleanly or frame it neutrally) and ban bracketed placeholders like `[Your Name]`.
+3. **Define exact structure and line budgets upfront:** Spell out whether the subject line, greeting, and sign-off count toward the limit, forbid extra blank lines if your renderer wraps every line in HTML tags, and ask for only the finished email text with no commentary.
