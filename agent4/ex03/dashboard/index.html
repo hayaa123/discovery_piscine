@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haya — Personal AI Agent Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header / Hero Section -->
+    <header class="hero">
+      <span class="eyebrow">42 Amman &middot; Discovery Piscine</span>
+      <h1 class="hero-title">Haya</h1>
+      <p class="hero-tagline">
+        My personal AI toolkit turns rough ideas into sharp, structured prompts and checks my finished 42 Amman submissions against evaluation rubrics—so every project starts clearer and finishes ready.
+      </p>
+    </header>
+
+    <main>
+      <!-- Two Tool Cards Section -->
+      <section class="section" aria-labelledby="tools-heading">
+        <div class="section-header">
+          <h2 id="tools-heading">Personal Tools</h2>
+          <p class="section-subtitle">Enter your inputs right inside each card—running a tool injects its output directly into this HTML file.</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tool 01 Card -->
+          <article class="card tool-card" id="tool-01-card">
+            <div class="card-top">
+              <span class="badge">Tool 01</span>
+              <span class="file-tag">tool_01.py &middot; :8080</span>
+            </div>
+            <h3>Student Pre-Evaluation Checker</h3>
+            <p class="card-description">
+              Verifies a GitHub repository submission against pasted evaluation criteria and outputs a strict Pass / Needs Fix / Unclear checklist before peer evaluation.
+            </p>
+
+            <form id="tool-01-form" class="tool-form">
+              <label for="t1-github-url">GitHub Repository / Folder / File URL</label>
+              <input
+                type="text"
+                id="t1-github-url"
+                name="github_url"
+                placeholder="https://github.com/owner/repo/tree/main/agent4/ex00"
+                required
+              />
+
+              <label for="t1-criteria">Evaluation Sheet Criteria</label>
+              <textarea
+                id="t1-criteria"
+                name="criteria"
+                placeholder="Paste the evaluation sheet criteria here..."
+                required
+              ></textarea>
+
+              <div class="form-actions">
+                <button type="submit" id="t1-submit" class="btn-primary">Run Pre-Evaluation</button>
+                <span id="t1-status" class="status-msg" aria-live="polite"></span>
+              </div>
+            </form>
+
+            <div class="output-box">
+              <div class="output-label">Injected Output</div>
+              <div class="output-content" id="t1-output-container">
+                <!-- TOOL_01_OUTPUT_START -->
+                <p class="empty-state">No pre-evaluation output yet. Start <code>python3 tool_01.py</code> and run a check above.</p>
+                <!-- TOOL_01_OUTPUT_END -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Tool 02 Card -->
+          <article class="card tool-card" id="tool-02-card">
+            <div class="card-top">
+              <span class="badge">Tool 02</span>
+              <span class="file-tag">tool_02.py &middot; :8000</span>
+            </div>
+            <h3>Clean Prompt Generator</h3>
+            <p class="card-description">
+              Transforms rough, unedited prompt ideas into clear, grammatically correct, constraint-filled prompts structured with Role, Task, Format, and Constraints.
+            </p>
+
+            <form id="tool-02-form" class="tool-form">
+              <label for="t2-task-type">Target AI Task Type <span class="optional-tag">(optional)</span></label>
+              <input
+                type="text"
+                id="t2-task-type"
+                name="task_type"
+                placeholder="e.g., code generation, writing, analysis, evaluation"
+              />
+
+              <label for="t2-rough-prompt">Rough Prompt</label>
+              <textarea
+                id="t2-rough-prompt"
+                name="prompt"
+                placeholder="Paste your unedited prompt here..."
+                required
+              ></textarea>
+
+              <div class="form-actions">
+                <button type="submit" id="t2-submit" class="btn-primary">Clean Prompt</button>
+                <span id="t2-status" class="status-msg" aria-live="polite"></span>
+              </div>
+            </form>
+
+            <div class="output-box">
+              <div class="output-label">Injected Output</div>
+              <div class="output-content" id="t2-output-container">
+                <!-- TOOL_02_OUTPUT_START -->
+                <p class="empty-state">No cleaned prompt output yet. Start <code>python3 tool_02.py</code> and submit a prompt above.</p>
+                <!-- TOOL_02_OUTPUT_END -->
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS.md Collection Section -->
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <h2 id="skills-heading">SKILLS.md Collection</h2>
+          <p class="section-subtitle">Six system prompt specifications built across the week.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-meta">
+              <span class="skill-role">Journalist</span>
+              <span class="skill-file">SKILLS.md</span>
+            </div>
+            <p>Turns raw newsroom notes into structured, deadline-ready press briefings.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-meta">
+              <span class="skill-role">HR Recruiter</span>
+              <span class="skill-file">SKILLS.md</span>
+            </div>
+            <p>Standardizes role requirements into clear, consistent job postings.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-meta">
+              <span class="skill-role">Communications</span>
+              <span class="skill-file">SKILLS.md</span>
+            </div>
+            <p>Drafts cohesive announcements tailored to an organization's brand voice.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-meta">
+              <span class="skill-role">Sales</span>
+              <span class="skill-file">SKILLS.md</span>
+            </div>
+            <p>Generates personalized outreach emails grounded in prospect context.</p>
+          </article>
+
+          <article class="skill-card skill-personal">
+            <div class="skill-meta">
+              <span class="skill-role">Pre-Evaluation Checker</span>
+              <span class="skill-file">task_01.md</span>
+            </div>
+            <p>Audits my 42 Amman GitHub submissions against exact evaluation-sheet criteria.</p>
+          </article>
+
+          <article class="skill-card skill-personal">
+            <div class="skill-meta">
+              <span class="skill-role">Clean Prompt Generator</span>
+              <span class="skill-file">task_02.md</span>
+            </div>
+            <p>Rewrites rough prompts into clear, structured instructions without inventing details.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built by Haya &middot; Discovery Piscine Agentic 4x0 &middot; 42 Amman</p>
+    </footer>
+  </div>
+
+  <script>
+    function renderInjectedOutput(containerEl, text) {
+      containerEl.innerHTML = "";
+      const pre = document.createElement("pre");
+      pre.className = "tool-output";
+      pre.textContent = text;
+      containerEl.appendChild(pre);
+    }
+
+    // Tool 01 handler -> http://127.0.0.1:8080/inject
+    const tool01Form = document.getElementById("tool-01-form");
+    const t1Submit = document.getElementById("t1-submit");
+    const t1Status = document.getElementById("t1-status");
+    const t1OutputContainer = document.getElementById("t1-output-container");
+
+    tool01Form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const githubUrl = document.getElementById("t1-github-url").value.trim();
+      const criteria = document.getElementById("t1-criteria").value.trim();
+      if (!githubUrl || !criteria) return;
+
+      t1Submit.disabled = true;
+      t1Status.textContent = "Checking submission & injecting...";
+      t1Status.className = "status-msg";
+
+      try {
+        const res = await fetch("http://127.0.0.1:8080/inject", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ github_url: githubUrl, criteria }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Tool 01 request failed.");
+        }
+        renderInjectedOutput(t1OutputContainer, data.result);
+        t1Status.textContent = "Injected into index.html";
+        t1Status.className = "status-msg success";
+      } catch (err) {
+        t1Status.textContent = err.message || "Could not reach tool_01.py on :8080.";
+        t1Status.className = "status-msg error";
+      } finally {
+        t1Submit.disabled = false;
+      }
+    });
+
+    // Tool 02 handler -> http://127.0.0.1:8000/inject
+    const tool02Form = document.getElementById("tool-02-form");
+    const t2Submit = document.getElementById("t2-submit");
+    const t2Status = document.getElementById("t2-status");
+    const t2OutputContainer = document.getElementById("t2-output-container");
+
+    tool02Form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = document.getElementById("t2-rough-prompt").value.trim();
+      const taskType = document.getElementById("t2-task-type").value.trim();
+      if (!prompt) return;
+
+      t2Submit.disabled = true;
+      t2Status.textContent = "Cleaning prompt & injecting...";
+      t2Status.className = "status-msg";
+
+      try {
+        const res = await fetch("http://127.0.0.1:8000/inject", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, task_type: taskType }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Tool 02 request failed.");
+        }
+        renderInjectedOutput(t2OutputContainer, data.result);
+        t2Status.textContent = "Injected into index.html";
+        t2Status.className = "status-msg success";
+      } catch (err) {
+        t2Status.textContent = err.message || "Could not reach tool_02.py on :8000.";
+        t2Status.className = "status-msg error";
+      } finally {
+        t2Submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
